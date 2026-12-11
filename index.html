@@ -175,6 +175,9 @@
     background:#f1faf7;border:1.5px dashed #9fd8cf;color:#0b5c56;
     font-weight:900;font-size:16px;letter-spacing:.5px;direction:ltr;
   }
+  .spin{width:28px;height:28px;border:3px solid #cdeae4;border-top-color:#0f766e;border-radius:50%;animation:sp .8s linear infinite;display:block}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .tick.warn{background:#fff7ed;color:#c2410c;box-shadow:0 0 0 8px rgba(194,65,12,.07)}
   .callline{display:block;margin-top:10px;font-size:13.5px;font-weight:700;color:var(--teal);text-decoration:underline}
   .ghost{
     width:100%;margin-top:10px;font-family:inherit;font-size:14.5px;font-weight:700;color:var(--teal);
@@ -314,15 +317,15 @@
 
   <div class="done" id="done">
     <div class="card">
-      <div class="tick">✓</div>
-      <h2 id="doneTitle">أوردرك جاهز</h2>
+      <div class="tick" id="doneTick"><span class="spin"></span></div>
+      <h2 id="doneTitle">بنسجل أوردرك…</h2>
       <div class="orderno" id="orderNo" hidden></div>
-      <p id="doneMsg">فاضل خطوة واحدة: اضغط الزرار الأخضر وابعت الرسالة على واتساب، وهنأكدلك الأوردر والميعاد على طول.</p>
-      <a class="wa" id="waBtn" href="#" target="_blank" rel="noopener">ابعت الأوردر على واتساب</a>
-      <a class="callline" href="tel:+201158135594">لو الواتساب مفتحش — كلمنا: 01158135594</a>
-      <div class="summary" id="summary"></div>
-      <button type="button" class="ghost" id="copyBtn">انسخ تفاصيل الأوردر</button>
-      <button type="button" class="ghost" id="againBtn">أوردر جديد</button>
+      <p id="doneMsg">ثواني ونجهزلك رقم الأوردر.</p>
+      <a class="wa" id="waBtn" href="#" target="_blank" rel="noopener" hidden>ابعت الأوردر على واتساب (اختياري)</a>
+      <a class="callline" id="callLine" href="tel:+201158135594" hidden>محتاج تكلمنا؟ 01158135594</a>
+      <div class="summary" id="summary" hidden></div>
+      <button type="button" class="ghost" id="copyBtn" hidden>انسخ تفاصيل الأوردر</button>
+      <button type="button" class="ghost" id="againBtn" hidden>أوردر جديد</button>
     </div>
   </div>
 
@@ -337,16 +340,13 @@
 
 <script>
 /* ============================================================
-   إعدادات الإشعار
-   - whatsappNumber: الرقم اللي الأوردر بيوصله
-   - callmebotKey: لو حبيت يوصلك إشعار تلقائي على الواتساب
-     من غير ما العميل يضغط أي حاجة، حط المفتاح هنا.
+   إعدادات
+   - whatsappNumber: رقم الواتساب بتاع صاحب النشاط
+   - scriptUrl: رابط الـApps Script اللي بيسجل الأوردر في الشيت
+     ويبعت الإشعار. كل الإشعارات بتحصل على السيرفر، مش في الصفحة.
    ============================================================ */
 const CONFIG = {
   whatsappNumber: "201158135594",
-  callmebotPhone: "+201158135594",
-  callmebotKey: "",
-  // رابط الـApps Script اللي بيسجل الأوردر في الشيت ويبعت الإيميل
   scriptUrl: "https://script.google.com/macros/s/AKfycbxOtSZiUTGFDDuA8TPa_ctPl0x4zhNzvLAvrQQPDL-jSuY8IKYIRTHPu7so4_7VtQyV/exec"
 };
 
@@ -494,7 +494,7 @@ function mark(el, errId, on){
   const e = document.getElementById(errId); if(e) e.style.display = on ? "block" : "none";
 }
 
-$("#orderForm").addEventListener("submit", (ev) => {
+$("#orderForm").addEventListener("submit", async (ev) => {
   ev.preventDefault();
   let firstBad = null;
   const q = { chlor:num($("#chlor").value), soda:num($("#soda").value), flakes:num($("#flakes").value) };
@@ -545,30 +545,29 @@ $("#orderForm").addEventListener("submit", (ev) => {
   const notes = $("#notes").value.trim();
   if(notes) lines.push("ملاحظات: " + notes);
 
-  const text = lines.join("\n");
+  const baseText = lines.join("\n");
 
-  if(CONFIG.callmebotKey){
-    try{
-      const u = "https://api.callmebot.com/whatsapp.php?phone=" + encodeURIComponent(CONFIG.callmebotPhone)
-        + "&text=" + encodeURIComponent(text) + "&apikey=" + encodeURIComponent(CONFIG.callmebotKey);
-      fetch(u, {mode:"no-cors"}).catch(()=>{});
-    }catch(e){}
-  }
-
-  const waUrl = "https://wa.me/" + CONFIG.whatsappNumber + "?text=" + encodeURIComponent(text);
-  $("#waBtn").href = waUrl;
-  $("#summary").textContent = text;
-
+  /* حالة الحفظ: مفيش واتساب ومفيش رقم أوردر قبل تأكيد السيرفر */
   $("#orderForm").style.display = "none";
   document.querySelector(".bar").style.display = "none";
   $("#done").style.display = "block";
+  $("#doneTitle").textContent = "بنسجل أوردرك…";
+  $("#doneMsg").textContent = "ثواني ونجهزلك رقم الأوردر.";
+  $("#orderNo").hidden = true;
+  $("#waBtn").hidden = true;
+  $("#callLine").hidden = true;
+  $("#summary").hidden = true;
+  $("#copyBtn").hidden = true;
+  $("#againBtn").hidden = true;
+  $("#doneTick").className = "tick";
+  $("#doneTick").innerHTML = '<span class="spin"></span>';
   window.scrollTo({top:0, behavior:"smooth"});
 
-  try{ window.open(waUrl, "_blank"); }catch(e){}
-
-  /* تسجيل الأوردر في الشيت في الخلفية + رقم الأوردر */
-  if(CONFIG.scriptUrl){
-    fetch(CONFIG.scriptUrl, {
+  let order = null;
+  try{
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 25000);
+    const res = await fetch(CONFIG.scriptUrl, {
       method: "POST",
       headers: {"Content-Type": "text/plain;charset=utf-8"},
       body: JSON.stringify({
@@ -582,21 +581,37 @@ $("#orderForm").addEventListener("submit", (ev) => {
         address: addr,
         map: coords ? ("https://maps.google.com/?q=" + coords.lat + "," + coords.lng) : "",
         notes: notes
-      })
-    }).then(r => r.json()).then(d => {
-      if(d && d.ok && d.order){
-        $("#doneTitle").textContent = "أوردرك اتسجل";
-        $("#orderNo").textContent = d.order;
-        $("#orderNo").hidden = false;
-        $("#doneMsg").textContent = "هنكلمك على رقمك لتأكيد الميعاد. ولو حابب تبعتلنا نفس الأوردر على واتساب كمان اضغط الزرار تحت.";
-        $("#waBtn").textContent = "ابعت الأوردر على واتساب كمان";
-      } else {
-        $("#doneMsg").textContent = "مقدرناش نسجل الأوردر عندنا دلوقتي — ابعت الرسالة على واتساب عشان يوصلك التأكيد على طول.";
-      }
-    }).catch(() => {
-      $("#doneMsg").textContent = "مقدرناش نسجل الأوردر عندنا دلوقتي — ابعت الرسالة على واتساب عشان يوصلك التأكيد على طول.";
+      }),
+      signal: ctrl.signal
     });
+    clearTimeout(timer);
+    const data = await res.json();
+    if(data && data.ok && data.order) order = data.order;
+  }catch(e){}
+
+  const finalText = order ? (baseText + "\n\nرقم الأوردر: " + order) : baseText;
+  $("#waBtn").href = "https://wa.me/" + CONFIG.whatsappNumber + "?text=" + encodeURIComponent(finalText);
+  $("#summary").textContent = finalText;
+
+  if(order){
+    $("#doneTick").className = "tick";
+    $("#doneTick").textContent = "✓";
+    $("#doneTitle").textContent = "أوردرك اتسجل";
+    $("#orderNo").textContent = order;
+    $("#orderNo").hidden = false;
+    $("#doneMsg").textContent = "هنكلمك على رقمك لتأكيد الميعاد. ولو حابب تبعتلنا نفس الأوردر على واتساب كمان، اضغط الزرار تحت.";
+  }else{
+    $("#doneTick").className = "tick warn";
+    $("#doneTick").textContent = "!";
+    $("#doneTitle").textContent = "لسه محتاجين نتأكد من الأوردر";
+    $("#doneMsg").textContent = "مقدرناش نتأكد إن الأوردر اتسجل دلوقتي — وممكن يكون اتسجل وممكن لأ. اضغط الزرار الأخضر وابعتلنا نفس التفاصيل على واتساب عشان نضمن إنه وصل، وهنرد عليك على طول.";
   }
+
+  $("#waBtn").hidden = false;
+  $("#callLine").hidden = false;
+  $("#summary").hidden = false;
+  $("#copyBtn").hidden = false;
+  $("#againBtn").hidden = false;
 });
 
 $("#copyBtn").onclick = async () => {
