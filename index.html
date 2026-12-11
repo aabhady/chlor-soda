@@ -170,6 +170,11 @@
     background:#25d366;color:#04301a;text-decoration:none;font-weight:900;font-size:16.5px;
     padding:16px;border-radius:16px;box-shadow:0 8px 20px rgba(37,211,102,.3);
   }
+  .orderno{
+    display:inline-block;margin:2px 0 10px;padding:9px 16px;border-radius:12px;
+    background:#f1faf7;border:1.5px dashed #9fd8cf;color:#0b5c56;
+    font-weight:900;font-size:16px;letter-spacing:.5px;direction:ltr;
+  }
   .callline{display:block;margin-top:10px;font-size:13.5px;font-weight:700;color:var(--teal);text-decoration:underline}
   .ghost{
     width:100%;margin-top:10px;font-family:inherit;font-size:14.5px;font-weight:700;color:var(--teal);
@@ -310,8 +315,9 @@
   <div class="done" id="done">
     <div class="card">
       <div class="tick">✓</div>
-      <h2>أوردرك جاهز</h2>
-      <p>فاضل خطوة واحدة: اضغط الزرار الأخضر وابعت الرسالة على واتساب، وهنأكدلك الأوردر والميعاد على طول.</p>
+      <h2 id="doneTitle">أوردرك جاهز</h2>
+      <div class="orderno" id="orderNo" hidden></div>
+      <p id="doneMsg">فاضل خطوة واحدة: اضغط الزرار الأخضر وابعت الرسالة على واتساب، وهنأكدلك الأوردر والميعاد على طول.</p>
       <a class="wa" id="waBtn" href="#" target="_blank" rel="noopener">ابعت الأوردر على واتساب</a>
       <a class="callline" href="tel:+201158135594">لو الواتساب مفتحش — كلمنا: 01158135594</a>
       <div class="summary" id="summary"></div>
@@ -339,7 +345,9 @@
 const CONFIG = {
   whatsappNumber: "201158135594",
   callmebotPhone: "+201158135594",
-  callmebotKey: ""
+  callmebotKey: "",
+  // رابط الـApps Script اللي بيسجل الأوردر في الشيت ويبعت الإيميل
+  scriptUrl: "https://script.google.com/macros/s/AKfycbxOtSZiUTGFDDuA8TPa_ctPl0x4zhNzvLAvrQQPDL-jSuY8IKYIRTHPu7so4_7VtQyV/exec"
 };
 
 const $ = (s) => document.querySelector(s);
@@ -557,6 +565,38 @@ $("#orderForm").addEventListener("submit", (ev) => {
   window.scrollTo({top:0, behavior:"smooth"});
 
   try{ window.open(waUrl, "_blank"); }catch(e){}
+
+  /* تسجيل الأوردر في الشيت في الخلفية + رقم الأوردر */
+  if(CONFIG.scriptUrl){
+    fetch(CONFIG.scriptUrl, {
+      method: "POST",
+      headers: {"Content-Type": "text/plain;charset=utf-8"},
+      body: JSON.stringify({
+        name: name,
+        phone: phone,
+        chlor:  q.chlor  ? q.chlor + " مكعب" : "",
+        soda:   q.soda   ? q.soda + " مكعب" : "",
+        flakes: q.flakes ? q.flakes + " " + UNITS.flakes : "",
+        day: chosenDay,
+        slot: chosenSlot,
+        address: addr,
+        map: coords ? ("https://maps.google.com/?q=" + coords.lat + "," + coords.lng) : "",
+        notes: notes
+      })
+    }).then(r => r.json()).then(d => {
+      if(d && d.ok && d.order){
+        $("#doneTitle").textContent = "أوردرك اتسجل";
+        $("#orderNo").textContent = d.order;
+        $("#orderNo").hidden = false;
+        $("#doneMsg").textContent = "هنكلمك على رقمك لتأكيد الميعاد. ولو حابب تبعتلنا نفس الأوردر على واتساب كمان اضغط الزرار تحت.";
+        $("#waBtn").textContent = "ابعت الأوردر على واتساب كمان";
+      } else {
+        $("#doneMsg").textContent = "مقدرناش نسجل الأوردر عندنا دلوقتي — ابعت الرسالة على واتساب عشان يوصلك التأكيد على طول.";
+      }
+    }).catch(() => {
+      $("#doneMsg").textContent = "مقدرناش نسجل الأوردر عندنا دلوقتي — ابعت الرسالة على واتساب عشان يوصلك التأكيد على طول.";
+    });
+  }
 });
 
 $("#copyBtn").onclick = async () => {
