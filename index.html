@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>كلور وصودا — اطلب أوردرك</title>
 <meta name="theme-color" content="#0b3b3a">
-<meta name="description" content="اطلب كلور أو صودا بالكمية اللي تحتاجها، واختار ميعاد التوصيل، وابعتلنا الأوردر في دقيقة.">
+<meta name="description" content="اطلب كلور أو صودا أو صودا قشور بالكمية اللي تحتاجها، واختار ميعاد التوصيل، وابعتلنا الأوردر في دقيقة.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
@@ -19,7 +19,6 @@
     --teal:#0f766e;
     --teal-dark:#0b5c56;
     --teal-soft:#e6f4f1;
-    --amber:#c2410c;
     --shadow:0 10px 30px rgba(12,31,34,.08);
     --radius:20px;
   }
@@ -106,16 +105,22 @@
   }
   .chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
 
+  /* ---------- unit switch ---------- */
+  .seg{display:inline-flex;background:#eef4f4;border-radius:11px;padding:3px;gap:2px;margin-top:12px}
+  .seg button{
+    font-family:inherit;font-size:13px;font-weight:700;color:#41585c;background:transparent;
+    border:0;border-radius:9px;padding:7px 16px;cursor:pointer;
+  }
+  .seg button.on{background:#fff;color:var(--teal);box-shadow:0 1px 4px rgba(12,31,34,.12)}
+
   /* ---------- generic inputs ---------- */
   label.f{display:block;font-size:13.5px;font-weight:700;margin:14px 0 7px;color:#24393d}
-  input.t, textarea.t, select.t{
+  input.t, textarea.t{
     width:100%;font-family:inherit;font-size:16px;color:var(--ink);
     border:1.5px solid var(--line);border-radius:14px;background:#fff;padding:13px 14px;
   }
   textarea.t{min-height:86px;resize:vertical}
   input.t:focus,textarea.t:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(15,118,110,.1)}
-  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  @media(max-width:380px){.row2{grid-template-columns:1fr}}
 
   /* ---------- location ---------- */
   .locbtn{
@@ -195,45 +200,65 @@
   <form id="orderForm" novalidate>
     <div class="card">
       <h2><span class="step">١</span> هتطلب إيه؟</h2>
-      <p class="hint">حدد الكمية اللي محتاجها من كل نوع، ولو مش متأكد سيبها وهنظبطها معاك بالتليفون.</p>
+      <p class="hint">حدد الكمية اللي محتاجها من كل خامة، ولو مش متأكد سيبها وهنظبطها معاك بالتليفون.</p>
 
       <div class="product" id="p-chlor">
         <div class="phead">
           <div class="pname"><span class="pico">🧪</span> كلور</div>
-          <div class="punit">باللتر</div>
+          <div class="punit">بالمكعب</div>
         </div>
         <div class="qty">
           <button type="button" class="stepbtn" data-step="-1" data-for="chlor">−</button>
           <input id="chlor" type="tel" inputmode="numeric" placeholder="0" value="">
           <button type="button" class="stepbtn" data-step="1" data-for="chlor">+</button>
         </div>
-        <div class="chips" data-target="chlor">
-          <button type="button" class="chip" data-val="20">٢٠ لتر</button>
-          <button type="button" class="chip" data-val="50">٥٠ لتر</button>
-          <button type="button" class="chip" data-val="100">١٠٠ لتر</button>
-          <button type="button" class="chip" data-val="200">٢٠٠ لتر</button>
+        <div class="chips" data-target="chlor" data-unit="مكعب">
+          <button type="button" class="chip" data-val="1">١ مكعب</button>
+          <button type="button" class="chip" data-val="2">٢ مكعب</button>
+          <button type="button" class="chip" data-val="3">٣ مكعب</button>
         </div>
       </div>
 
       <div class="product" id="p-soda">
         <div class="phead">
           <div class="pname"><span class="pico">⚗️</span> صودا</div>
-          <div class="punit">بالكيلو</div>
+          <div class="punit">بالمكعب</div>
         </div>
         <div class="qty">
           <button type="button" class="stepbtn" data-step="-1" data-for="soda">−</button>
           <input id="soda" type="tel" inputmode="numeric" placeholder="0" value="">
           <button type="button" class="stepbtn" data-step="1" data-for="soda">+</button>
         </div>
-        <div class="chips" data-target="soda">
-          <button type="button" class="chip" data-val="25">٢٥ كيلو</button>
-          <button type="button" class="chip" data-val="50">٥٠ كيلو</button>
-          <button type="button" class="chip" data-val="100">١٠٠ كيلو</button>
-          <button type="button" class="chip" data-val="200">٢٠٠ كيلو</button>
+        <div class="chips" data-target="soda" data-unit="مكعب">
+          <button type="button" class="chip" data-val="1">١ مكعب</button>
+          <button type="button" class="chip" data-val="2">٢ مكعب</button>
+          <button type="button" class="chip" data-val="3">٣ مكعب</button>
         </div>
       </div>
 
-      <div id="qtyErr" class="err">اختار كمية من الكلور أو الصودا الأول.</div>
+      <div class="product" id="p-flakes">
+        <div class="phead">
+          <div class="pname"><span class="pico">🧂</span> صودا قشور</div>
+          <div class="punit">شكارة أو كيلو</div>
+        </div>
+        <div class="seg" id="flakesSeg">
+          <button type="button" data-unit="شكارة" class="on">بالشكارة</button>
+          <button type="button" data-unit="كيلو">بالكيلو</button>
+        </div>
+        <div class="qty">
+          <button type="button" class="stepbtn" data-step="-1" data-for="flakes">−</button>
+          <input id="flakes" type="tel" inputmode="numeric" placeholder="0" value="">
+          <button type="button" class="stepbtn" data-step="1" data-for="flakes">+</button>
+        </div>
+        <div class="chips" id="flakesChips" data-target="flakes" data-unit="شكارة">
+          <button type="button" class="chip" data-val="1">١ شكارة</button>
+          <button type="button" class="chip" data-val="2">٢ شكارة</button>
+          <button type="button" class="chip" data-val="5">٥ شكاير</button>
+          <button type="button" class="chip" data-val="10">١٠ شكاير</button>
+        </div>
+      </div>
+
+      <div id="qtyErr" class="err">اختار كمية من خامة واحدة على الأقل.</div>
 
       <label class="f" style="display:flex;gap:9px;align-items:flex-start;font-weight:600;margin-top:12px">
         <input type="checkbox" id="qtyUnknown" style="margin-top:4px;width:18px;height:18px;accent-color:#0f766e">
@@ -309,7 +334,6 @@
    - whatsappNumber: الرقم اللي الأوردر بيوصله
    - callmebotKey: لو حبيت يوصلك إشعار تلقائي على الواتساب
      من غير ما العميل يضغط أي حاجة، حط المفتاح هنا.
-     (تفعيله: رسالة واتساب مرة واحدة على رقم البوت)
    ============================================================ */
 const CONFIG = {
   whatsappNumber: "201158135594",
@@ -322,21 +346,96 @@ const AR_DIGITS = {"٠":"0","١":"1","٢":"2","٣":"3","٤":"4","٥":"5","٦":"6
 const toLatin = (v) => String(v||"").replace(/[٠-٩۰-۹]/g, d => AR_DIGITS[d]||d);
 const num = (v) => parseInt(toLatin(v).replace(/[^0-9]/g,""),10) || 0;
 
+/* ---------- products ---------- */
+const UNITS = { chlor:"مكعب", soda:"مكعب", flakes:"شكارة" };
+const STEPS = { chlor:1, soda:1, flakes:1 };
+const FLAKES_CHIPS = {
+  "شكارة":[{v:1,t:"١ شكارة"},{v:2,t:"٢ شكارة"},{v:5,t:"٥ شكاير"},{v:10,t:"١٠ شكاير"}],
+  "كيلو":[{v:25,t:"٢٥ كيلو"},{v:50,t:"٥٠ كيلو"},{v:100,t:"١٠٠ كيلو"},{v:250,t:"٢٥٠ كيلو"}]
+};
+const FLAKES_STEP = { "شكارة":1, "كيلو":25 };
+
+function buildFlakesChips(unit){
+  const box = $("#flakesChips");
+  box.dataset.unit = unit;
+  box.innerHTML = "";
+  FLAKES_CHIPS[unit].forEach(c => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.dataset.val = c.v; b.textContent = c.t;
+    b.onclick = () => { setQty("flakes", c.v); markChips("flakes"); };
+    box.appendChild(b);
+  });
+}
+
+$("#flakesSeg").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-unit]");
+  if(!b) return;
+  [...$("#flakesSeg").children].forEach(x => x.classList.remove("on"));
+  b.classList.add("on");
+  UNITS.flakes = b.dataset.unit;
+  buildFlakesChips(UNITS.flakes);
+  $("#flakes").value = "";
+  $("#p-flakes").classList.remove("on");
+});
+
+function setQty(id, v){
+  const input = document.getElementById(id);
+  input.value = v > 0 ? v : "";
+  $("#p-"+id).classList.toggle("on", v > 0);
+  if(v > 0) $("#qtyErr").style.display = "none";
+}
+function markChips(id){
+  const v = num(document.getElementById(id).value);
+  const box = id === "flakes" ? $("#flakesChips") : document.querySelector(`.chips[data-target="${id}"]`);
+  if(!box) return;
+  [...box.querySelectorAll(".chip")].forEach(c => c.classList.toggle("on", Number(c.dataset.val) === v));
+}
+function syncProduct(id){
+  const v = num(document.getElementById(id).value);
+  $("#p-"+id).classList.toggle("on", v > 0);
+  markChips(id);
+  if(v > 0) $("#qtyErr").style.display = "none";
+}
+
+document.querySelectorAll(".chips[data-target]").forEach(box => {
+  const id = box.dataset.target;
+  if(id === "flakes") return;              // بنيه بالـJS
+  [...box.children].forEach(chip => {
+    chip.onclick = () => { setQty(id, Number(chip.dataset.val)); markChips(id); };
+  });
+});
+buildFlakesChips("شكارة");
+
+document.querySelectorAll(".stepbtn").forEach(btn => {
+  btn.onclick = () => {
+    const id = btn.dataset.for;
+    const step = id === "flakes" ? FLAKES_STEP[UNITS.flakes] : STEPS[id];
+    setQty(id, Math.max(0, num(document.getElementById(id).value) + Number(btn.dataset.step) * step));
+    markChips(id);
+  };
+});
+["chlor","soda","flakes"].forEach(id => {
+  document.getElementById(id).addEventListener("input", (e) => {
+    e.target.value = toLatin(e.target.value).replace(/[^0-9]/g,"");
+    syncProduct(id);
+  });
+});
+
 /* ---------- days ---------- */
-const DAYS = 7;
+const fmt = new Intl.DateTimeFormat("ar-EG",{weekday:"long", day:"numeric", month:"long"});
 const dayBox = $("#days");
 let chosenDay = null, chosenSlot = null;
-const fmt = new Intl.DateTimeFormat("ar-EG",{weekday:"long", day:"numeric", month:"long"});
-for(let i=0;i<DAYS;i++){
+for(let i=0;i<7;i++){
   const d = new Date(); d.setHours(12,0,0,0); d.setDate(d.getDate()+i);
   const dateLabel = fmt.format(d);
   const label = i===0 ? "النهارده" : (i===1 ? "بكرة" : dateLabel);
   const b = document.createElement("button");
-  b.type="button"; b.className="chip"; b.dataset.day = d.toISOString().slice(0,10);
-  b.textContent = label;
+  b.type="button"; b.className="chip"; b.textContent = label;
   b.onclick = () => {
     [...dayBox.children].forEach(c=>c.classList.remove("on"));
-    b.classList.add("on"); chosenDay = label + " (" + dateLabel + ")"; $("#dayErr").style.display="none";
+    b.classList.add("on");
+    chosenDay = label + " (" + dateLabel + ")";
+    $("#dayErr").style.display="none";
   };
   dayBox.appendChild(b);
 }
@@ -351,44 +450,6 @@ SLOTS.forEach(s => {
     b.classList.add("on"); chosenSlot = s; $("#slotErr").style.display="none";
   };
   slotBox.appendChild(b);
-});
-
-/* ---------- quantity chips + steppers ---------- */
-document.querySelectorAll(".chips[data-target]").forEach(box => {
-  const id = box.dataset.target;
-  [...box.children].forEach(chip => {
-    chip.onclick = () => {
-      const input = document.getElementById(id);
-      input.value = chip.dataset.val;
-      [...box.children].forEach(c=>c.classList.remove("on"));
-      chip.classList.add("on");
-      syncProduct(id);
-    };
-  });
-});
-document.querySelectorAll(".stepbtn").forEach(btn => {
-  btn.onclick = () => {
-    const id = btn.dataset.for, input = document.getElementById(id);
-    const step = id === "chlor" ? 10 : 5;
-    let v = num(input.value) + (Number(btn.dataset.step) * step);
-    input.value = Math.max(0, v) || "";
-    syncProduct(id);
-  };
-});
-function syncProduct(id){
-  const input = document.getElementById(id);
-  const v = num(input.value);
-  document.getElementById("p-"+id).classList.toggle("on", v > 0);
-  document.querySelectorAll(`.chips[data-target="${id}"] .chip`).forEach(c => {
-    c.classList.toggle("on", Number(c.dataset.val) === v);
-  });
-  if(v > 0){ $("#qtyErr").style.display="none"; $("#p-"+id).classList.remove("bad"); }
-}
-["chlor","soda"].forEach(id => {
-  document.getElementById(id).addEventListener("input", (e) => {
-    e.target.value = toLatin(e.target.value).replace(/[^0-9]/g,"");
-    syncProduct(id);
-  });
 });
 
 /* ---------- location ---------- */
@@ -407,7 +468,7 @@ locBtn.onclick = () => {
       $("#addr").closest("div").classList.remove("bad");
       $("#addrErr").style.display = "none";
     },
-    (err) => {
+    () => {
       locBtn.disabled = false;
       locBtn.className = "locbtn err";
       locBtn.textContent = "مقدرناش نجيب الموقع — جرّب تاني";
@@ -426,10 +487,10 @@ function mark(el, errId, on){
 $("#orderForm").addEventListener("submit", (ev) => {
   ev.preventDefault();
   let firstBad = null;
-  const chlor = num($("#chlor").value), soda = num($("#soda").value);
+  const q = { chlor:num($("#chlor").value), soda:num($("#soda").value), flakes:num($("#flakes").value) };
   const unknown = $("#qtyUnknown").checked;
 
-  if(chlor <= 0 && soda <= 0 && !unknown){
+  if(!q.chlor && !q.soda && !q.flakes && !unknown){
     $("#qtyErr").style.display = "block"; firstBad = firstBad || $("#qtyErr");
   } else { $("#qtyErr").style.display = "none"; }
 
@@ -442,27 +503,28 @@ $("#orderForm").addEventListener("submit", (ev) => {
 
   mark($("#name"), "nameErr", name.length < 3);
   if(name.length < 3) firstBad = firstBad || $("#name");
-  mark($("#phone"), "phoneErr", !/^(?:\+?20)?01[0-9]{9}$/.test(phone.replace(/^\+20/,"0")));
-  if(!/^(?:\+?20)?01[0-9]{9}$/.test(phone.replace(/^\+20/,"0"))) firstBad = firstBad || $("#phone");
+  const phoneOk = /^(?:\+?20)?01[0-9]{9}$/.test(phone.replace(/^\+20/,"0"));
+  mark($("#phone"), "phoneErr", !phoneOk);
+  if(!phoneOk) firstBad = firstBad || $("#phone");
   const addrOk = addr.length >= 6 || !!coords;
   mark($("#addr"), "addrErr", !addrOk);
   if(!addrOk) firstBad = firstBad || $("#addr");
 
   if(firstBad){
-    const box = firstBad.closest(".card") || firstBad;
-    box.scrollIntoView({behavior:"smooth", block:"center"});
+    (firstBad.closest(".card") || firstBad).scrollIntoView({behavior:"smooth", block:"center"});
     return;
   }
 
   const lines = [];
   lines.push("أوردر جديد");
   lines.push("");
-  if(unknown && chlor <= 0 && soda <= 0){
+  if(!q.chlor && !q.soda && !q.flakes && unknown){
     lines.push("الكمية: محتاج يحددها معايا بالتليفون");
   } else {
-    if(chlor > 0) lines.push("كلور: " + chlor + " لتر");
-    if(soda > 0) lines.push("صودا: " + soda + " كيلو");
-    if(unknown) lines.push("(الكمية تقريبية — محتاج تأكيد بالتليفون)");
+    if(q.chlor)  lines.push("كلور: " + q.chlor + " مكعب");
+    if(q.soda)   lines.push("صودا: " + q.soda + " مكعب");
+    if(q.flakes) lines.push("صودا قشور: " + q.flakes + " " + UNITS.flakes);
+    if(unknown)  lines.push("(الكمية تقريبية — محتاج تأكيد بالتليفون)");
   }
   lines.push("ميعاد التوصيل: " + chosenDay + " — " + chosenSlot);
   lines.push("");
@@ -475,7 +537,6 @@ $("#orderForm").addEventListener("submit", (ev) => {
 
   const text = lines.join("\n");
 
-  /* إشعار تلقائي على واتساب (اختياري) */
   if(CONFIG.callmebotKey){
     try{
       const u = "https://api.callmebot.com/whatsapp.php?phone=" + encodeURIComponent(CONFIG.callmebotPhone)
@@ -493,7 +554,6 @@ $("#orderForm").addEventListener("submit", (ev) => {
   $("#done").style.display = "block";
   window.scrollTo({top:0, behavior:"smooth"});
 
-  /* نفتح واتساب على طول — العميل بس يضغط إرسال */
   try{ window.open(waUrl, "_blank"); }catch(e){}
 });
 
