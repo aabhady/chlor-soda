@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كلور وصودا — اطلب أوردرك</title>
+<meta name="theme-color" content="#0b3b3a">
+<meta name="description" content="اطلب كلور أو صودا بالكمية اللي تحتاجها، واختار ميعاد التوصيل، وابعتلنا الأوردر في دقيقة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0c1f22;
+    --muted:#5c7075;
+    --line:#e3eaec;
+    --card:#ffffff;
+    --bg:#f2f6f7;
+    --teal:#0f766e;
+    --teal-dark:#0b5c56;
+    --teal-soft:#e6f4f1;
+    --amber:#c2410c;
+    --shadow:0 10px 30px rgba(12,31,34,.08);
+    --radius:20px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.6;
+    padding-bottom:104px;
+  }
+  .wrap{max-width:560px;margin:0 auto}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(120% 90% at 85% -10%, #157f74 0%, rgba(21,127,116,0) 60%),
+      linear-gradient(160deg,#0b3b3a 0%,#0a2b2b 60%,#071f1f 100%);
+    color:#fff;padding:28px 20px 30px;border-radius:0 0 28px 28px;
+  }
+  .hero:after{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(rgba(255,255,255,.07) 1px, transparent 1px);
+    background-size:18px 18px;opacity:.5;pointer-events:none;
+  }
+  .hero > *{position:relative;z-index:1}
+  .tag{
+    display:inline-flex;align-items:center;gap:6px;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);
+    color:#d8f3ee;font-size:12.5px;font-weight:600;
+    padding:6px 12px;border-radius:999px;margin-bottom:14px;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.25)}
+  .hero h1{margin:0 0 6px;font-size:31px;font-weight:900;letter-spacing:-.5px}
+  .hero p{margin:0;color:#bfd8d5;font-size:15px;max-width:34ch}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .pill{
+    font-size:12.5px;font-weight:600;color:#d9f2ee;
+    background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);
+    padding:7px 11px;border-radius:10px;display:inline-flex;gap:6px;align-items:center;
+  }
+
+  /* ---------- cards ---------- */
+  form{padding:16px 14px 8px}
+  .card{
+    background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:18px 16px;margin-bottom:14px;border:1px solid rgba(227,234,236,.8);
+  }
+  .card h2{
+    font-size:16.5px;margin:0 0 2px;font-weight:800;display:flex;align-items:center;gap:8px;
+  }
+  .step{
+    width:24px;height:24px;border-radius:8px;background:var(--teal-soft);color:var(--teal);
+    font-size:13px;font-weight:800;display:grid;place-items:center;flex:0 0 auto;
+  }
+  .hint{color:var(--muted);font-size:13px;margin:2px 0 14px}
+
+  /* ---------- product rows ---------- */
+  .product{
+    border:1.5px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;
+    transition:border-color .15s, background .15s;
+  }
+  .product.on{border-color:#9fd8cf;background:#fbfefd}
+  .phead{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .pname{font-weight:800;font-size:15.5px;display:flex;align-items:center;gap:8px}
+  .pico{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:17px;background:var(--teal-soft)}
+  .punit{font-size:12px;color:var(--muted);font-weight:600}
+  .qty{display:flex;align-items:center;gap:8px;margin-top:12px}
+  .stepbtn{
+    width:44px;height:46px;border-radius:12px;border:1.5px solid var(--line);background:#fff;
+    font-size:20px;font-weight:700;color:var(--teal);cursor:pointer;flex:0 0 auto;
+  }
+  .stepbtn:active{transform:scale(.96)}
+  .qty input{
+    flex:1;height:46px;text-align:center;font-family:inherit;font-size:17px;font-weight:800;
+    border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);min-width:0;
+  }
+  .qty input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(15,118,110,.1)}
+  .chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+  .chip{
+    font-family:inherit;font-size:13.5px;font-weight:700;color:#33484c;
+    background:#f4f8f8;border:1.5px solid var(--line);border-radius:10px;
+    padding:8px 13px;cursor:pointer;
+  }
+  .chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+
+  /* ---------- generic inputs ---------- */
+  label.f{display:block;font-size:13.5px;font-weight:700;margin:14px 0 7px;color:#24393d}
+  input.t, textarea.t, select.t{
+    width:100%;font-family:inherit;font-size:16px;color:var(--ink);
+    border:1.5px solid var(--line);border-radius:14px;background:#fff;padding:13px 14px;
+  }
+  textarea.t{min-height:86px;resize:vertical}
+  input.t:focus,textarea.t:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 4px rgba(15,118,110,.1)}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:380px){.row2{grid-template-columns:1fr}}
+
+  /* ---------- location ---------- */
+  .locbtn{
+    width:100%;display:flex;align-items:center;justify-content:center;gap:9px;
+    font-family:inherit;font-size:15px;font-weight:800;color:var(--teal);
+    background:var(--teal-soft);border:1.5px dashed #9fd8cf;border-radius:14px;
+    padding:14px;cursor:pointer;margin-top:10px;
+  }
+  .locbtn.ok{background:#ecfdf5;border-style:solid;border-color:#6ee7b7;color:#047857}
+  .locbtn.err{background:#fef2f2;border-style:solid;border-color:#fecaca;color:#b91c1c}
+  .locbtn:disabled{opacity:.7}
+  .locnote{font-size:12.5px;color:var(--muted);margin-top:8px}
+
+  /* ---------- errors ---------- */
+  .err{color:#b91c1c;font-size:12.5px;font-weight:600;margin-top:6px;display:none}
+  .bad input.t,.bad textarea.t{border-color:#fca5a5;background:#fffafa}
+  .bad .err{display:block}
+
+  /* ---------- submit ---------- */
+  .bar{
+    position:fixed;inset-inline:0;bottom:0;z-index:20;
+    background:rgba(255,255,255,.94);backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);padding:12px 14px calc(12px + env(safe-area-inset-bottom));
+  }
+  .barin{max-width:560px;margin:0 auto}
+  .send{
+    width:100%;font-family:inherit;font-size:17px;font-weight:900;color:#fff;
+    background:linear-gradient(180deg,#12897f,#0b5c56);border:0;border-radius:16px;
+    padding:17px;cursor:pointer;box-shadow:0 8px 20px rgba(11,92,86,.28);
+    display:flex;align-items:center;justify-content:center;gap:10px;
+  }
+  .send:active{transform:translateY(1px)}
+  .barnote{text-align:center;font-size:11.5px;color:var(--muted);margin-top:7px}
+
+  /* ---------- done ---------- */
+  .done{padding:18px 14px 40px;display:none}
+  .done .card{text-align:center}
+  .tick{
+    width:66px;height:66px;border-radius:50%;background:#ecfdf5;color:#059669;
+    display:grid;place-items:center;font-size:34px;margin:4px auto 12px;
+    box-shadow:0 0 0 8px rgba(16,185,129,.08);
+  }
+  .done h2{font-size:20px;justify-content:center;margin-bottom:6px}
+  .done p{color:var(--muted);font-size:14px;margin:0 0 16px}
+  .wa{
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    background:#25d366;color:#04301a;text-decoration:none;font-weight:900;font-size:16.5px;
+    padding:16px;border-radius:16px;box-shadow:0 8px 20px rgba(37,211,102,.3);
+  }
+  .ghost{
+    width:100%;margin-top:10px;font-family:inherit;font-size:14.5px;font-weight:700;color:var(--teal);
+    background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:13px;cursor:pointer;
+  }
+  .summary{
+    text-align:right;background:#f7fafa;border:1px solid var(--line);border-radius:14px;
+    padding:13px 14px;margin:14px 0;font-size:13.5px;white-space:pre-wrap;line-height:1.9;color:#24393d;
+  }
+  footer{text-align:center;font-size:12.5px;color:var(--muted);padding:6px 16px 22px}
+  footer a{color:var(--teal);font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="tag"><span class="dot"></span> بنستقبل أوردرات النهارده</span>
+    <h1>كلور وصودا</h1>
+    <p>اختار الكمية والميعاد اللي يناسبك، وابعتلنا الأوردر في دقيقة واحدة.</p>
+    <div class="pills">
+      <span class="pill">🚚 توصيل لحد باب البيت</span>
+      <span class="pill">📦 أي كمية</span>
+      <span class="pill">📞 تأكيد بالتليفون</span>
+    </div>
+  </header>
+
+  <form id="orderForm" novalidate>
+    <div class="card">
+      <h2><span class="step">١</span> هتطلب إيه؟</h2>
+      <p class="hint">حدد الكمية اللي محتاجها من كل نوع، ولو مش متأكد سيبها وهنظبطها معاك بالتليفون.</p>
+
+      <div class="product" id="p-chlor">
+        <div class="phead">
+          <div class="pname"><span class="pico">🧪</span> كلور</div>
+          <div class="punit">باللتر</div>
+        </div>
+        <div class="qty">
+          <button type="button" class="stepbtn" data-step="-1" data-for="chlor">−</button>
+          <input id="chlor" type="tel" inputmode="numeric" placeholder="0" value="">
+          <button type="button" class="stepbtn" data-step="1" data-for="chlor">+</button>
+        </div>
+        <div class="chips" data-target="chlor">
+          <button type="button" class="chip" data-val="20">٢٠ لتر</button>
+          <button type="button" class="chip" data-val="50">٥٠ لتر</button>
+          <button type="button" class="chip" data-val="100">١٠٠ لتر</button>
+          <button type="button" class="chip" data-val="200">٢٠٠ لتر</button>
+        </div>
+      </div>
+
+      <div class="product" id="p-soda">
+        <div class="phead">
+          <div class="pname"><span class="pico">⚗️</span> صودا</div>
+          <div class="punit">بالكيلو</div>
+        </div>
+        <div class="qty">
+          <button type="button" class="stepbtn" data-step="-1" data-for="soda">−</button>
+          <input id="soda" type="tel" inputmode="numeric" placeholder="0" value="">
+          <button type="button" class="stepbtn" data-step="1" data-for="soda">+</button>
+        </div>
+        <div class="chips" data-target="soda">
+          <button type="button" class="chip" data-val="25">٢٥ كيلو</button>
+          <button type="button" class="chip" data-val="50">٥٠ كيلو</button>
+          <button type="button" class="chip" data-val="100">١٠٠ كيلو</button>
+          <button type="button" class="chip" data-val="200">٢٠٠ كيلو</button>
+        </div>
+      </div>
+
+      <div id="qtyErr" class="err">اختار كمية من الكلور أو الصودا الأول.</div>
+
+      <label class="f" style="display:flex;gap:9px;align-items:flex-start;font-weight:600;margin-top:12px">
+        <input type="checkbox" id="qtyUnknown" style="margin-top:4px;width:18px;height:18px;accent-color:#0f766e">
+        <span style="font-size:13.5px;color:#33484c">مش عارف الكمية بالظبط — كلموني وأنا أحددها</span>
+      </label>
+    </div>
+
+    <div class="card">
+      <h2><span class="step">٢</span> ميعاد التوصيل</h2>
+      <p class="hint">اختار اليوم والفترة اللي تحب توصلك فيها.</p>
+      <div class="chips" id="days"></div>
+      <div class="err" id="dayErr">اختار يوم التوصيل.</div>
+      <div class="chips" id="slots" style="margin-top:12px"></div>
+      <div class="err" id="slotErr">اختار فترة التوصيل.</div>
+    </div>
+
+    <div class="card">
+      <h2><span class="step">٣</span> بياناتك</h2>
+      <p class="hint">عشان نقدر نوصلك ونتأكد من الأوردر.</p>
+
+      <label class="f" for="name">الاسم</label>
+      <input class="t" id="name" type="text" autocomplete="name" placeholder="اسمك بالكامل">
+      <div class="err" id="nameErr">اكتب اسمك.</div>
+
+      <label class="f" for="phone">رقم الموبايل</label>
+      <input class="t" id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx">
+      <div class="err" id="phoneErr">اكتب رقم موبايل صحيح (١١ رقم).</div>
+
+      <label class="f" for="addr">العنوان</label>
+      <textarea class="t" id="addr" placeholder="الشارع، رقم العمارة، الدور، وأي علامة مميزة"></textarea>
+      <div class="err" id="addrErr">اكتب العنوان، أو ابعت موقعك بالزرار اللي تحت.</div>
+
+      <button type="button" class="locbtn" id="locBtn">📍 ابعت موقعك الحالي بضغطة</button>
+      <div class="locnote" id="locNote">بنفتح الموقع من الموبايل على طول، مش محتاج تكتب أي أرقام.</div>
+    </div>
+
+    <div class="card">
+      <h2><span class="step">٤</span> أي ملاحظات؟</h2>
+      <p class="hint">اختياري — مثلًا: العمارة اللي جنب المسجد، أو وقت تاني أفضل ليك.</p>
+      <textarea class="t" id="notes" placeholder="اكتب أي حاجة تحب تقولها"></textarea>
+    </div>
+
+    <footer>
+      عندك سؤال؟ كلمنا على واتساب <a href="https://wa.me/201158135594" target="_blank" rel="noopener">01158135594</a>
+    </footer>
+  </form>
+
+  <div class="done" id="done">
+    <div class="card">
+      <div class="tick">✓</div>
+      <h2>أوردرك جاهز</h2>
+      <p>فاضل خطوة واحدة: اضغط الزرار الأخضر وابعت الرسالة على واتساب، وهنأكدلك الأوردر والميعاد على طول.</p>
+      <a class="wa" id="waBtn" href="#" target="_blank" rel="noopener">ابعت الأوردر على واتساب</a>
+      <div class="summary" id="summary"></div>
+      <button type="button" class="ghost" id="copyBtn">انسخ تفاصيل الأوردر</button>
+      <button type="button" class="ghost" id="againBtn">أوردر جديد</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="bar">
+  <div class="barin">
+    <button type="submit" form="orderForm" class="send" id="sendBtn">تأكيد الأوردر</button>
+    <div class="barnote">من غير تسجيل ولا حساب — دقيقة واحدة وخلاص</div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   إعدادات الإشعار
+   - whatsappNumber: الرقم اللي الأوردر بيوصله
+   - callmebotKey: لو حبيت يوصلك إشعار تلقائي على الواتساب
+     من غير ما العميل يضغط أي حاجة، حط المفتاح هنا.
+     (تفعيله: رسالة واتساب مرة واحدة على رقم البوت)
+   ============================================================ */
+const CONFIG = {
+  whatsappNumber: "201158135594",
+  callmebotPhone: "+201158135594",
+  callmebotKey: ""
+};
+
+const $ = (s) => document.querySelector(s);
+const AR_DIGITS = {"٠":"0","١":"1","٢":"2","٣":"3","٤":"4","٥":"5","٦":"6","٧":"7","٨":"8","٩":"9","۰":"0","۱":"1","۲":"2","۳":"3","۴":"4","۵":"5","۶":"6","۷":"7","۸":"8","۹":"9"};
+const toLatin = (v) => String(v||"").replace(/[٠-٩۰-۹]/g, d => AR_DIGITS[d]||d);
+const num = (v) => parseInt(toLatin(v).replace(/[^0-9]/g,""),10) || 0;
+
+/* ---------- days ---------- */
+const DAYS = 7;
+const dayBox = $("#days");
+let chosenDay = null, chosenSlot = null;
+const fmt = new Intl.DateTimeFormat("ar-EG",{weekday:"long", day:"numeric", month:"long"});
+for(let i=0;i<DAYS;i++){
+  const d = new Date(); d.setHours(12,0,0,0); d.setDate(d.getDate()+i);
+  const label = i===0 ? "النهارده" : (i===1 ? "بكرة" : fmt.format(d));
+  const b = document.createElement("button");
+  b.type="button"; b.className="chip"; b.dataset.day = d.toISOString().slice(0,10);
+  b.textContent = label;
+  b.onclick = () => {
+    [...dayBox.children].forEach(c=>c.classList.remove("on"));
+    b.classList.add("on"); chosenDay = label; $("#dayErr").style.display="none";
+  };
+  dayBox.appendChild(b);
+}
+
+const SLOTS = ["٩ الصبح – ١٢","١٢ – ٣ العصر","٣ – ٦ المغرب","٦ – ٩ بالليل","أي وقت"];
+const slotBox = $("#slots");
+SLOTS.forEach(s => {
+  const b = document.createElement("button");
+  b.type="button"; b.className="chip"; b.textContent=s;
+  b.onclick = () => {
+    [...slotBox.children].forEach(c=>c.classList.remove("on"));
+    b.classList.add("on"); chosenSlot = s; $("#slotErr").style.display="none";
+  };
+  slotBox.appendChild(b);
+});
+
+/* ---------- quantity chips + steppers ---------- */
+document.querySelectorAll(".chips[data-target]").forEach(box => {
+  const id = box.dataset.target;
+  [...box.children].forEach(chip => {
+    chip.onclick = () => {
+      const input = document.getElementById(id);
+      input.value = chip.dataset.val;
+      [...box.children].forEach(c=>c.classList.remove("on"));
+      chip.classList.add("on");
+      syncProduct(id);
+    };
+  });
+});
+document.querySelectorAll(".stepbtn").forEach(btn => {
+  btn.onclick = () => {
+    const id = btn.dataset.for, input = document.getElementById(id);
+    const step = id === "chlor" ? 10 : 5;
+    let v = num(input.value) + (Number(btn.dataset.step) * step);
+    input.value = Math.max(0, v) || "";
+    syncProduct(id);
+  };
+});
+function syncProduct(id){
+  const input = document.getElementById(id);
+  const v = num(input.value);
+  document.getElementById("p-"+id).classList.toggle("on", v > 0);
+  document.querySelectorAll(`.chips[data-target="${id}"] .chip`).forEach(c => {
+    c.classList.toggle("on", Number(c.dataset.val) === v);
+  });
+  if(v > 0){ $("#qtyErr").style.display="none"; $("#p-"+id).classList.remove("bad"); }
+}
+["chlor","soda"].forEach(id => {
+  document.getElementById(id).addEventListener("input", (e) => {
+    e.target.value = toLatin(e.target.value).replace(/[^0-9]/g,"");
+    syncProduct(id);
+  });
+});
+
+/* ---------- location ---------- */
+let coords = null;
+const locBtn = $("#locBtn"), locNote = $("#locNote");
+locBtn.onclick = () => {
+  if(!navigator.geolocation){ locNote.textContent = "الموبايل ده مش بيدعم تحديد الموقع — اكتب العنوان بالتفصيل."; return; }
+  locBtn.disabled = true; locBtn.textContent = "بنجيب موقعك…";
+  navigator.geolocation.getCurrentPosition(
+    (pos) => {
+      coords = { lat: pos.coords.latitude.toFixed(6), lng: pos.coords.longitude.toFixed(6) };
+      locBtn.disabled = false;
+      locBtn.className = "locbtn ok";
+      locBtn.textContent = "✓ تم تحديد موقعك — اضغط لو حابب تحدّثه";
+      locNote.textContent = "هنبعت اللوكيشن مع الأوردر.";
+      $("#addr").closest("div").classList.remove("bad");
+      $("#addrErr").style.display = "none";
+    },
+    (err) => {
+      locBtn.disabled = false;
+      locBtn.className = "locbtn err";
+      locBtn.textContent = "مقدرناش نجيب الموقع — جرّب تاني";
+      locNote.textContent = "مش مشكلة: اكتب العنوان بالتفصيل وهنوصلك.";
+    },
+    { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 }
+  );
+};
+
+/* ---------- validation + submit ---------- */
+function mark(el, errId, on){
+  el.closest("div").classList.toggle("bad", on);
+  const e = document.getElementById(errId); if(e) e.style.display = on ? "block" : "none";
+}
+
+$("#orderForm").addEventListener("submit", (ev) => {
+  ev.preventDefault();
+  let firstBad = null;
+  const chlor = num($("#chlor").value), soda = num($("#soda").value);
+  const unknown = $("#qtyUnknown").checked;
+
+  if(chlor <= 0 && soda <= 0 && !unknown){
+    $("#qtyErr").style.display = "block"; firstBad = firstBad || $("#qtyErr");
+  } else { $("#qtyErr").style.display = "none"; }
+
+  if(!chosenDay){ $("#dayErr").style.display="block"; firstBad = firstBad || $("#dayErr"); }
+  if(!chosenSlot){ $("#slotErr").style.display="block"; firstBad = firstBad || $("#slotErr"); }
+
+  const name = $("#name").value.trim();
+  const phone = toLatin($("#phone").value).replace(/[^0-9+]/g,"");
+  const addr = $("#addr").value.trim();
+
+  mark($("#name"), "nameErr", name.length < 3);
+  if(name.length < 3) firstBad = firstBad || $("#name");
+  mark($("#phone"), "phoneErr", !/^(?:\+?20)?01[0-9]{9}$/.test(phone.replace(/^\+20/,"0")));
+  if(!/^(?:\+?20)?01[0-9]{9}$/.test(phone.replace(/^\+20/,"0"))) firstBad = firstBad || $("#phone");
+  const addrOk = addr.length >= 6 || !!coords;
+  mark($("#addr"), "addrErr", !addrOk);
+  if(!addrOk) firstBad = firstBad || $("#addr");
+
+  if(firstBad){
+    const box = firstBad.closest(".card") || firstBad;
+    box.scrollIntoView({behavior:"smooth", block:"center"});
+    return;
+  }
+
+  const lines = [];
+  lines.push("أوردر جديد 🧪");
+  lines.push("");
+  if(unknown && chlor <= 0 && soda <= 0){
+    lines.push("الكمية: محتاج يحددها معايا بالتليفون");
+  } else {
+    if(chlor > 0) lines.push("كلور: " + chlor + " لتر");
+    if(soda > 0) lines.push("صودا: " + soda + " كيلو");
+    if(unknown) lines.push("(الكمية تقريبية — محتاج تأكيد بالتليفون)");
+  }
+  lines.push("ميعاد التوصيل: " + chosenDay + " — " + chosenSlot);
+  lines.push("");
+  lines.push("الاسم: " + name);
+  lines.push("الموبايل: " + phone);
+  if(addr) lines.push("العنوان: " + addr);
+  if(coords) lines.push("اللوكيشن: https://maps.google.com/?q=" + coords.lat + "," + coords.lng);
+  const notes = $("#notes").value.trim();
+  if(notes) lines.push("ملاحظات: " + notes);
+
+  const text = lines.join("\n");
+
+  /* إشعار تلقائي على واتساب (اختياري) */
+  if(CONFIG.callmebotKey){
+    try{
+      const u = "https://api.callmebot.com/whatsapp.php?phone=" + encodeURIComponent(CONFIG.callmebotPhone)
+        + "&text=" + encodeURIComponent(text) + "&apikey=" + encodeURIComponent(CONFIG.callmebotKey);
+      fetch(u, {mode:"no-cors"}).catch(()=>{});
+    }catch(e){}
+  }
+
+  const waUrl = "https://wa.me/" + CONFIG.whatsappNumber + "?text=" + encodeURIComponent(text);
+  $("#waBtn").href = waUrl;
+  $("#summary").textContent = text;
+
+  $("#orderForm").style.display = "none";
+  document.querySelector(".bar").style.display = "none";
+  $("#done").style.display = "block";
+  window.scrollTo({top:0, behavior:"smooth"});
+
+  /* نفتح واتساب على طول — العميل بس يضغط إرسال */
+  try{ window.open(waUrl, "_blank"); }catch(e){}
+});
+
+$("#copyBtn").onclick = async () => {
+  const t = $("#summary").textContent;
+  try{ await navigator.clipboard.writeText(t); $("#copyBtn").textContent = "تم النسخ ✓"; }
+  catch(e){ $("#copyBtn").textContent = "مقدرناش ننسخ — حدد النص وانسخه"; }
+};
+$("#againBtn").onclick = () => location.reload();
+</script>
+</body>
+</html>
