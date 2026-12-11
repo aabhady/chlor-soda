@@ -239,11 +239,12 @@
       <div class="product" id="p-flakes">
         <div class="phead">
           <div class="pname"><span class="pico">🧂</span> صودا قشور</div>
-          <div class="punit">شكارة أو كيلو</div>
+          <div class="punit">شكارة / كيلو / طن</div>
         </div>
         <div class="seg" id="flakesSeg">
           <button type="button" data-unit="شكارة" class="on">بالشكارة</button>
           <button type="button" data-unit="كيلو">بالكيلو</button>
+          <button type="button" data-unit="طن">بالطن</button>
         </div>
         <div class="qty">
           <button type="button" class="stepbtn" data-step="-1" data-for="flakes">−</button>
@@ -351,9 +352,10 @@ const UNITS = { chlor:"مكعب", soda:"مكعب", flakes:"شكارة" };
 const STEPS = { chlor:1, soda:1, flakes:1 };
 const FLAKES_CHIPS = {
   "شكارة":[{v:1,t:"١ شكارة"},{v:2,t:"٢ شكارة"},{v:5,t:"٥ شكاير"},{v:10,t:"١٠ شكاير"}],
-  "كيلو":[{v:25,t:"٢٥ كيلو"},{v:50,t:"٥٠ كيلو"},{v:100,t:"١٠٠ كيلو"},{v:250,t:"٢٥٠ كيلو"}]
+  "كيلو":[{v:25,t:"٢٥ كيلو"},{v:50,t:"٥٠ كيلو"},{v:100,t:"١٠٠ كيلو"},{v:250,t:"٢٥٠ كيلو"}],
+  "طن":[{v:1,t:"١ طن"},{v:2,t:"٢ طن"},{v:5,t:"٥ طن"}]
 };
-const FLAKES_STEP = { "شكارة":1, "كيلو":25 };
+const FLAKES_STEP = { "شكارة":1, "كيلو":25, "طن":1 };
 
 function buildFlakesChips(unit){
   const box = $("#flakesChips");
