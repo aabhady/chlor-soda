@@ -327,13 +327,14 @@ let chosenDay = null, chosenSlot = null;
 const fmt = new Intl.DateTimeFormat("ar-EG",{weekday:"long", day:"numeric", month:"long"});
 for(let i=0;i<DAYS;i++){
   const d = new Date(); d.setHours(12,0,0,0); d.setDate(d.getDate()+i);
-  const label = i===0 ? "النهارده" : (i===1 ? "بكرة" : fmt.format(d));
+  const dateLabel = fmt.format(d);
+  const label = i===0 ? "النهارده" : (i===1 ? "بكرة" : dateLabel);
   const b = document.createElement("button");
   b.type="button"; b.className="chip"; b.dataset.day = d.toISOString().slice(0,10);
   b.textContent = label;
   b.onclick = () => {
     [...dayBox.children].forEach(c=>c.classList.remove("on"));
-    b.classList.add("on"); chosenDay = label; $("#dayErr").style.display="none";
+    b.classList.add("on"); chosenDay = label + " (" + dateLabel + ")"; $("#dayErr").style.display="none";
   };
   dayBox.appendChild(b);
 }
@@ -452,7 +453,7 @@ $("#orderForm").addEventListener("submit", (ev) => {
   }
 
   const lines = [];
-  lines.push("أوردر جديد 🧪");
+  lines.push("أوردر جديد");
   lines.push("");
   if(unknown && chlor <= 0 && soda <= 0){
     lines.push("الكمية: محتاج يحددها معايا بالتليفون");
