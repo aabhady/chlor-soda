@@ -188,7 +188,13 @@
     padding:13px 14px;margin:14px 0;font-size:13.5px;white-space:pre-wrap;line-height:1.9;color:#24393d;
   }
   footer{text-align:center;font-size:12.5px;color:var(--muted);padding:6px 16px 22px}
-  footer a{color:var(--teal);font-weight:700;text-decoration:none}
+  .ctitle{font-size:13px;font-weight:700;color:#33484c;margin-bottom:6px}
+  .contacts{display:flex;flex-direction:column;gap:4px;margin:8px 0 2px}
+  .contacts a{
+    color:var(--teal);font-weight:800;font-size:15px;text-decoration:none;
+    letter-spacing:.3px;direction:ltr;padding:6px 0;
+  }
+  .contacts a:active{opacity:.6}
 </style>
 </head>
 <body>
@@ -277,11 +283,9 @@
 
     <div class="card">
       <h2><span class="step">٢</span> ميعاد التوصيل</h2>
-      <p class="hint">اختار اليوم والفترة اللي تحب توصلك فيها.</p>
+      <p class="hint">اختار اليوم اللي تحب توصلك فيه.</p>
       <div class="chips" id="days"></div>
       <div class="err" id="dayErr">اختار يوم التوصيل.</div>
-      <div class="chips" id="slots" style="margin-top:12px"></div>
-      <div class="err" id="slotErr">اختار فترة التوصيل.</div>
     </div>
 
     <div class="card">
@@ -311,7 +315,12 @@
     </div>
 
     <footer>
-      عندك سؤال؟ كلمنا على واتساب <a href="https://wa.me/201158135594" target="_blank" rel="noopener">01158135594</a>
+      <div class="ctitle">عندك سؤال؟ كلمنا:</div>
+      <div class="contacts">
+        <a href="tel:+201000484341">01000484341</a>
+        <a href="tel:+201070889036">01070889036</a>
+        <a href="tel:+201065839183">01065839183</a>
+      </div>
     </footer>
   </form>
 
@@ -322,7 +331,12 @@
       <div class="orderno" id="orderNo" hidden></div>
       <p id="doneMsg">ثواني ونجهزلك رقم الأوردر.</p>
       <a class="wa" id="waBtn" href="#" target="_blank" rel="noopener" hidden>ابعت الأوردر على واتساب (اختياري)</a>
-      <a class="callline" id="callLine" href="tel:+201158135594" hidden>محتاج تكلمنا؟ 01158135594</a>
+      <div class="contacts" id="callLine" hidden>
+        <div class="ctitle">محتاج تكلمنا؟</div>
+        <a href="tel:+201000484341">01000484341</a>
+        <a href="tel:+201070889036">01070889036</a>
+        <a href="tel:+201065839183">01065839183</a>
+      </div>
       <div class="summary" id="summary" hidden></div>
       <button type="button" class="ghost" id="copyBtn" hidden>انسخ تفاصيل الأوردر</button>
       <button type="button" class="ghost" id="againBtn" hidden>أوردر جديد</button>
@@ -434,33 +448,20 @@ document.querySelectorAll(".stepbtn").forEach(btn => {
 /* ---------- days ---------- */
 const fmt = new Intl.DateTimeFormat("ar-EG",{weekday:"long", day:"numeric", month:"long"});
 const dayBox = $("#days");
-let chosenDay = null, chosenSlot = null;
+let chosenDay = null;
 for(let i=0;i<7;i++){
   const d = new Date(); d.setHours(12,0,0,0); d.setDate(d.getDate()+i);
-  const dateLabel = fmt.format(d);
-  const label = i===0 ? "النهارده" : (i===1 ? "بكرة" : dateLabel);
+  const label = fmt.format(d);            // يوم الأسبوع + التاريخ، من غير «النهاردة/بكرة»
   const b = document.createElement("button");
   b.type="button"; b.className="chip"; b.textContent = label;
   b.onclick = () => {
     [...dayBox.children].forEach(c=>c.classList.remove("on"));
     b.classList.add("on");
-    chosenDay = label + " (" + dateLabel + ")";
+    chosenDay = label;
     $("#dayErr").style.display="none";
   };
   dayBox.appendChild(b);
 }
-
-const SLOTS = ["٩ الصبح – ١٢","١٢ – ٣ العصر","٣ – ٦ المغرب","٦ – ٩ بالليل","أي وقت"];
-const slotBox = $("#slots");
-SLOTS.forEach(s => {
-  const b = document.createElement("button");
-  b.type="button"; b.className="chip"; b.textContent=s;
-  b.onclick = () => {
-    [...slotBox.children].forEach(c=>c.classList.remove("on"));
-    b.classList.add("on"); chosenSlot = s; $("#slotErr").style.display="none";
-  };
-  slotBox.appendChild(b);
-});
 
 /* ---------- location ---------- */
 let coords = null;
@@ -505,7 +506,6 @@ $("#orderForm").addEventListener("submit", async (ev) => {
   } else { $("#qtyErr").style.display = "none"; }
 
   if(!chosenDay){ $("#dayErr").style.display="block"; firstBad = firstBad || $("#dayErr"); }
-  if(!chosenSlot){ $("#slotErr").style.display="block"; firstBad = firstBad || $("#slotErr"); }
 
   const name = $("#name").value.trim();
   const phone = toLatin($("#phone").value).replace(/[^0-9+]/g,"");
@@ -536,7 +536,7 @@ $("#orderForm").addEventListener("submit", async (ev) => {
     if(q.flakes) lines.push("صودا قشور: " + q.flakes + " " + UNITS.flakes);
     if(unknown)  lines.push("(الكمية تقريبية — محتاج تأكيد بالتليفون)");
   }
-  lines.push("ميعاد التوصيل: " + chosenDay + " — " + chosenSlot);
+  lines.push("ميعاد التوصيل: " + chosenDay);
   lines.push("");
   lines.push("الاسم: " + name);
   lines.push("الموبايل: " + phone);
@@ -577,7 +577,6 @@ $("#orderForm").addEventListener("submit", async (ev) => {
         soda:   q.soda   ? q.soda + " مكعب" : "",
         flakes: q.flakes ? q.flakes + " " + UNITS.flakes : "",
         day: chosenDay,
-        slot: chosenSlot,
         address: addr,
         map: coords ? ("https://maps.google.com/?q=" + coords.lat + "," + coords.lng) : "",
         notes: notes
